@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Model Canvas — Mundo Empreendedor</title>
+<meta name="description" content="Desenhe o modelo de negócios da sua empresa nos 9 blocos do Business Model Canvas. Ferramenta do Mundo Empreendedor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1423;--blue:#174BDE;--blue-light:#7FA6FF;--off:#F5F5F2;--grey:#D9DEE5;--muted:#9AA7BC;--green:#1FA855;--red:#E05252}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope','Montserrat',sans-serif;background:var(--navy);color:var(--off);min-height:100vh}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:38px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;line-height:1.35}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.brand .rule{width:44px;height:3px;background:var(--blue);margin-top:8px;border-radius:2px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);border:1px solid rgba(127,166,255,.4);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.ctx{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);font-weight:700;margin-bottom:14px}
+h1{font-family:'Montserrat',sans-serif;font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h1 em,h2 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--blue-light)}
+.lead{color:var(--grey);font-size:17px;line-height:1.65;margin:20px 0 8px;max-width:720px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:20px;padding:26px;margin-top:26px}
+label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+input[type=text],input[type=date],textarea{width:100%;margin-top:8px;background:rgba(255,255,255,.06);border:1px solid rgba(217,222,229,.25);border-radius:12px;padding:13px 15px;color:var(--off);font-family:inherit;font-size:15.5px;outline:none;line-height:1.5}
+input[type=date]{color-scheme:dark}
+input:focus,textarea:focus{border-color:var(--blue-light)}
+::placeholder{color:#6E7C93}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:15px 24px;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none;text-align:center}
+.btn:hover{background:#2B5FEE;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(217,222,229,.35);color:var(--off)}
+.btn.whats{background:var(--green)} .btn.whats:hover{background:#25C05F}
+.btn.small{padding:10px 16px;font-size:14px;border-radius:10px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.saved{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(23,75,222,.16);border:1px solid rgba(127,166,255,.45);color:var(--off);border-radius:999px;padding:8px 8px 8px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip .del{background:rgba(255,255,255,.12);border:none;color:var(--off);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1}
+.autosave{color:var(--muted);font-size:13px}
+.mode{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid rgba(217,222,229,.25);border-radius:999px;padding:4px;gap:4px}
+.mode button{background:transparent;border:none;color:var(--muted);font-family:inherit;font-size:14.5px;font-weight:700;padding:10px 20px;border-radius:999px;cursor:pointer}
+.mode button.on{background:var(--blue);color:#fff}
+.progress{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.progress .bar{flex:1;min-width:160px;height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-light));border-radius:99px;transition:width .3s}
+.progress b{font-family:'Montserrat',sans-serif;font-size:15px}
+.canvas{display:grid;grid-template-columns:repeat(10,1fr);grid-template-areas:
+ "parc parc ativ ativ prop prop rela rela segm segm"
+ "parc parc recu recu prop prop cana cana segm segm"
+ "cust cust cust cust cust rece rece rece rece rece";
+gap:12px;margin-top:24px}
+@media(max-width:900px){.canvas{grid-template-columns:1fr;grid-template-areas:"prop" "segm" "cana" "rela" "rece" "recu" "ativ" "parc" "cust"}}
+.block{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.16);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-height:190px}
+.block.prop{background:rgba(23,75,222,.14);border-color:rgba(127,166,255,.5)}
+.block .bhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.block h3{font-family:'Montserrat',sans-serif;font-size:15.5px;font-weight:800;line-height:1.3}
+.block .count{font-size:11px;font-weight:800;color:var(--blue-light);border:1px solid rgba(127,166,255,.45);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.guide{margin:10px 0 4px}
+.guide p{color:var(--grey);font-size:13px;line-height:1.55;font-style:italic}
+.guide ul{padding-left:16px;margin-top:7px}
+.guide li{color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:3px}
+body.tarefa .guide{display:none}
+.items{margin-top:12px;display:grid;gap:8px}
+.item{display:flex;gap:8px;align-items:flex-start}
+.item textarea{margin-top:0;min-height:44px;padding:10px 12px;font-size:14px;resize:vertical}
+.item .del{flex:none;background:none;border:1px solid rgba(217,222,229,.3);color:var(--muted);width:34px;height:44px;border-radius:10px;cursor:pointer;font-size:16px}
+.item .del:hover{color:#fff;border-color:var(--red)}
+.add{margin-top:10px;background:none;border:1px dashed rgba(127,166,255,.55);color:var(--blue-light);border-radius:10px;padding:9px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;width:100%}
+.add:hover{background:rgba(23,75,222,.14)}
+h2.sec{font-family:'Montserrat',sans-serif;font-size:clamp(24px,4vw,34px);font-weight:800;margin-bottom:6px}
+.hint{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:780px}
+.reading{margin-top:18px;display:grid;gap:0}
+.read{padding:16px 0;border-bottom:1px solid rgba(217,222,229,.12)}
+.read:last-child{border-bottom:none}
+.read h3{font-family:'Montserrat',sans-serif;font-size:16px;margin-bottom:6px}
+.read h3 .n{color:var(--blue-light)}
+.read p,.read li{color:var(--grey);line-height:1.65;font-size:15px}
+.read ul{padding-left:20px}
+.read .empty{color:var(--muted);font-style:italic}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(max-width:640px){.actions{grid-template-columns:1fr}}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7;letter-spacing:.08em}
+#printDoc{display:none}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;color:#0B1423}
+  .wrap{display:none!important}
+  #printDoc{display:block;font-family:'Manrope','Montserrat',sans-serif;color:#0B1423}
+  #printDoc .phead{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #174BDE;padding-bottom:10px;margin-bottom:14px}
+  #printDoc .pbrand{font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px}
+  #printDoc .pbrand small{display:block;font-weight:500;color:#3A465C;font-size:11px;margin-top:2px}
+  #printDoc .pmeta{text-align:right;color:#3A465C;font-size:11.5px;line-height:1.6}
+  #printDoc h1{font-size:24px;color:#0B1423}
+  #printDoc h1 em{color:#174BDE}
+  #printDoc .pcanvas{display:grid;grid-template-columns:repeat(10,1fr);grid-template-areas:
+   "parc parc ativ ativ prop prop rela rela segm segm"
+   "parc parc recu recu prop prop cana cana segm segm"
+   "cust cust cust cust cust rece rece rece rece rece";gap:7px;margin-top:12px}
+  #printDoc .pblock{border:1.5px solid #0B1423;border-radius:8px;padding:9px 10px;min-height:104px;break-inside:avoid}
+  #printDoc .pblock.prop{background:#EEF3FF;border-color:#174BDE}
+  #printDoc .pblock h3{font-family:'Montserrat',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  #printDoc .pblock ul{padding-left:14px}
+  #printDoc .pblock li{font-size:11px;line-height:1.5;color:#26314A}
+  #printDoc .pblock .empty{font-size:11px;color:#8A94A6;font-style:italic}
+  #printDoc .preading{break-before:page}
+  #printDoc .preading h2{font-family:'Montserrat',sans-serif;font-size:18px;margin-bottom:6px}
+  #printDoc .pread{padding:11px 0;border-bottom:1px solid #D9DEE5;break-inside:avoid}
+  #printDoc .pread h3{font-family:'Montserrat',sans-serif;font-size:13.5px;margin-bottom:4px}
+  #printDoc .pread ul{padding-left:17px}
+  #printDoc .pread li,#printDoc .pread p{font-size:12.5px;line-height:1.6;color:#26314A}
+  #printDoc .pfoot{margin-top:16px;border-top:1px solid #D9DEE5;padding-top:8px;color:#3A465C;font-size:11px;display:flex;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Mundo Empreendedor<small>@mundoempreendedor.hub</small><div class="rule"></div></div>
+  <div class="tag">Ferramenta de estratégia</div>
+</header>
+
+<div class="ctx">Business Model Canvas · 9 blocos · Modelo de negócios</div>
+<h1>O seu negócio inteiro em <em>uma página</em>.</h1>
+<p class="lead">Antes de posicionar, desenhe o modelo: para quem você cria valor, o que entrega, como chega, como ganha e o que custa. Se a proposta de valor não sustenta margem aqui, não sustenta no mercado.</p>
+
+<div class="card" style="margin-top:30px">
+  <div class="grid">
+    <div><label for="empresa">Empresa / projeto</label><input type="text" id="empresa" placeholder="Nome da empresa ou do projeto"></div>
+    <div><label for="data">Data</label><input type="date" id="data"></div>
+  </div>
+  <div class="toolbar">
+    <div class="mode" role="tablist" aria-label="Modo de uso">
+      <button id="modeAula" class="on">Modo aula</button>
+      <button id="modeTarefa">Modo tarefa</button>
+    </div>
+    <span class="autosave" id="modeHint">Modo aula: explicações e perguntas-guia visíveis em cada bloco.</span>
+  </div>
+  <div class="toolbar" style="margin-top:16px">
+    <button class="btn small" id="saveCanvas">Salvar canvas</button>
+    <button class="btn small ghost" id="newCanvas">Começar do zero</button>
+    <span class="autosave" id="autosaveMsg">Preenchimento salvo automaticamente neste aparelho.</span>
+  </div>
+  <label style="margin-top:20px">Canvas salvos neste aparelho</label>
+  <div class="saved" id="savedList"></div>
+  <div class="progress" style="margin-top:22px">
+    <b id="progressText">0 de 9 blocos preenchidos</b>
+    <div class="bar"><i id="progressBar" style="width:0%"></i></div>
+    <span class="autosave" id="itemsText"></span>
+  </div>
+</div>
+
+<div class="canvas" id="canvas"></div>
+
+<section class="card">
+  <h2 class="sec">Leitura do <em>modelo</em>, bloco a bloco</h2>
+  <p class="hint">O canvas desenhado vira texto corrido para revisar com a equipe, apresentar e cobrar coerência entre os blocos. É esta leitura que acompanha o PDF e o WhatsApp.</p>
+  <div class="reading" id="reading"></div>
+  <div class="actions">
+    <button class="btn" id="pdf">Baixar PDF / Imprimir</button>
+    <a class="btn whats" id="whats" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+  </div>
+</section>
+
+<footer>MUNDO EMPREENDEDOR · SERVIR · ENTREGAR · PERTENCER</footer>
+</div>
+<div id="printDoc"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BLOCKS=[
+ {id:'parc',nome:'Parcerias Principais',area:'parc',
+  desc:'Algumas atividades são terceirizadas e alguns recursos são adquiridos fora da empresa.',
+  perguntas:['Quem são nossos principais parceiros?','Quem são nossos fornecedores principais?','Que recursos principais estamos adquirindo dos parceiros?','Que atividades-chave os parceiros executam?']},
+ {id:'ativ',nome:'Atividades Principais',area:'ativ',
+  desc:'O que deve ser feito constantemente e com consistência para o modelo funcionar.',
+  perguntas:['Que atividades-chave nossa proposta de valor requer?','E nossos canais de entrega?','E o relacionamento com clientes?','E as fontes de receita?']},
+ {id:'recu',nome:'Recursos Principais',area:'recu',
+  desc:'Os elementos exigidos para oferecer e entregar tudo o que os outros blocos descrevem: pessoas, equipamentos, marca, caixa, tecnologia.',
+  perguntas:['Que recursos principais nossa proposta de valor requer?','E nossos canais de entrega?','E o relacionamento com clientes?','E as fontes de receita?']},
+ {id:'prop',nome:'Proposta de Valor',area:'prop',
+  desc:'Busca resolver os problemas do cliente e satisfazer suas necessidades, com propostas de valor claras.',
+  perguntas:['Que valor entregamos ao cliente?','Qual problema estamos ajudando a resolver?','Que necessidade estamos satisfazendo?','Que conjunto de produtos e serviços oferecemos para cada segmento?']},
+ {id:'rela',nome:'Relacionamento com Clientes',area:'rela',
+  desc:'O relacionamento é estabelecido e mantido com cada segmento de clientes, do primeiro contato à indicação.',
+  perguntas:['Que tipo de relacionamento cada segmento espera que estabeleçamos?','Quais já estabelecemos?','Qual o custo de cada um?']},
+ {id:'cana',nome:'Canais',area:'cana',
+  desc:'As propostas de valor são levadas aos clientes por canais de comunicação, distribuição e vendas.',
+  perguntas:['Através de quais canais nossos segmentos querem ser contatados?','Como alcançamos esses segmentos agora?','Quais canais funcionam melhor e custam menos?']},
+ {id:'segm',nome:'Segmentos de Clientes',area:'segm',
+  desc:'Uma organização serve a um ou diversos segmentos de clientes. Quem você atende define todo o resto do canvas.',
+  perguntas:['Para quem estamos criando valor?','Quem são nossos clientes mais importantes?']},
+ {id:'cust',nome:'Estrutura de Custos',area:'cust',
+  desc:'Todos os elementos do modelo de negócios resultam na estrutura de custos. Aqui mora a margem — ou a falta dela.',
+  perguntas:['Quais são os custos mais importantes do modelo?','Que recursos principais são mais caros?','Quais atividades-chave são mais caras?']},
+ {id:'rece',nome:'Fontes de Receita',area:'rece',
+  desc:'As fontes de receita resultam de propostas de valor oferecidas com sucesso aos clientes.',
+  perguntas:['Quais valores nossos clientes estão realmente dispostos a pagar?','Pelo que eles pagam atualmente?','Como pagam?','Quanto cada fonte contribui para a receita total?']}
+];
+// ordem de leitura: do cliente para a operação e o dinheiro
+const READ_ORDER=['segm','prop','cana','rela','rece','recu','ativ','parc','cust'];
+const DRAFT_KEY='mundo-bmc-rascunho',SAVED_KEY='mundo-bmc-salvos';
+let items={},mode='aula';
+BLOCKS.forEach(b=>items[b.id]=['']);
+
+function filled(id){return items[id].map(x=>x.trim()).filter(Boolean);}
+function renderCanvas(){
+  $('canvas').innerHTML=BLOCKS.map(b=>`
+  <section class="block ${b.id==='prop'?'prop':''}" style="grid-area:${b.area}">
+    <div class="bhead"><h3>${esc(b.nome)}</h3><span class="count" id="count-${b.id}"></span></div>
+    <div class="guide"><p>${esc(b.desc)}</p><ul>${b.perguntas.map(q=>'<li>'+esc(q)+'</li>').join('')}</ul></div>
+    <div class="items" id="items-${b.id}">
+      ${items[b.id].map((v,i)=>`<div class="item">
+        <textarea data-block="${b.id}" data-i="${i}" placeholder="Um item por caixa…">${esc(v)}</textarea>
+        <button class="del" data-del-block="${b.id}" data-del-i="${i}" title="Remover item" ${items[b.id].length===1?'style="visibility:hidden"':''}>×</button>
+      </div>`).join('')}
+    </div>
+    <button class="add" data-add="${b.id}">+ Adicionar item</button>
+  </section>`).join('');
+  document.querySelectorAll('[data-block]').forEach(t=>t.addEventListener('input',()=>{items[t.dataset.block][+t.dataset.i]=t.value;refresh();}));
+  document.querySelectorAll('[data-add]').forEach(btn=>btn.onclick=()=>{
+    items[btn.dataset.add].push('');renderCanvas();refresh();
+    const list=document.querySelectorAll(`[data-block="${btn.dataset.add}"]`);
+    if(list.length)list[list.length-1].focus();
+  });
+  document.querySelectorAll('[data-del-block]').forEach(btn=>btn.onclick=()=>{
+    const id=btn.dataset.delBlock;
+    items[id].splice(+btn.dataset.delI,1);
+    if(!items[id].length)items[id]=[''];
+    renderCanvas();refresh();
+  });
+}
+function collect(){return{empresa:$('empresa').value,data:$('data').value,mode,items:JSON.parse(JSON.stringify(items))};}
+function apply(d){
+  $('empresa').value=(d&&d.empresa)||'';
+  $('data').value=(d&&d.data)||new Date().toISOString().slice(0,10);
+  BLOCKS.forEach(b=>{
+    const v=d&&d.items&&Array.isArray(d.items[b.id])?d.items[b.id].filter(x=>typeof x==='string'):[];
+    items[b.id]=v.length?v:[''];
+  });
+  setMode(d&&d.mode==='tarefa'?'tarefa':'aula',false);
+  renderCanvas();refresh(false);
+}
+function setMode(m,save=true){
+  mode=m;
+  document.body.classList.toggle('tarefa',m==='tarefa');
+  $('modeAula').classList.toggle('on',m==='aula');
+  $('modeTarefa').classList.toggle('on',m==='tarefa');
+  $('modeHint').textContent=m==='aula'
+    ?'Modo aula: explicações e perguntas-guia visíveis em cada bloco.'
+    :'Modo tarefa: só preencher. As explicações voltam no modo aula.';
+  if(save)refresh();
+}
+let saveTimer=null;
+function autosave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    try{localStorage.setItem(DRAFT_KEY,JSON.stringify(collect()));
+      $('autosaveMsg').textContent='Salvo automaticamente às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' neste aparelho.';
+    }catch(e){$('autosaveMsg').textContent='Não foi possível salvar neste aparelho.';}
+  },350);
+}
+function readingHTML(){
+  return READ_ORDER.map((id,i)=>{
+    const b=BLOCKS.find(x=>x.id===id),f=filled(id);
+    return `<div class="read"><h3><span class="n">${String(i+1).padStart(2,'0')}</span> · ${esc(b.nome)}</h3>
+    ${f.length?'<ul>'+f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="empty">Ainda em branco — volte ao bloco e responda às perguntas-guia.</p>'}</div>`;
+  }).join('');
+}
+function refresh(save=true){
+  let done=0,total=0;
+  BLOCKS.forEach(b=>{
+    const f=filled(b.id);total+=f.length;if(f.length)done++;
+    const c=$('count-'+b.id);if(c)c.textContent=f.length?f.length+(f.length===1?' item':' itens'):'em branco';
+  });
+  $('progressText').textContent=done+' de 9 blocos preenchidos';
+  $('progressBar').style.width=(done/9*100)+'%';
+  $('itemsText').textContent=total?total+(total===1?' item no canvas':' itens no canvas'):'';
+  $('reading').innerHTML=readingHTML();
+  const emp=$('empresa').value.trim();
+  const parts=['*Business Model Canvas — Mundo Empreendedor*',emp?'Empresa: '+emp:'',''];
+  READ_ORDER.forEach(id=>{
+    const b=BLOCKS.find(x=>x.id===id),f=filled(id);
+    if(f.length)parts.push('*'+b.nome+':* '+f.join('; '));
+  });
+  parts.push('','Blocos preenchidos: '+done+'/9');
+  $('whats').href='https://wa.me/?text='+encodeURIComponent(parts.filter(x=>x!=='').join('\n'));
+  if(save)autosave();
+}
+function savedList(){try{return JSON.parse(localStorage.getItem(SAVED_KEY))||[]}catch(e){return[]}}
+function renderSaved(){
+  const list=savedList();
+  $('savedList').innerHTML=list.length?list.map((p,i)=>`<span class="chip" data-load="${i}">${esc(p.nome)}<button class="del" data-del="${i}" title="Excluir canvas">×</button></span>`).join('')
+    :'<span class="autosave">Nenhum canvas salvo ainda. Preencha e toque em “Salvar canvas”.</span>';
+  document.querySelectorAll('[data-load]').forEach(ch=>ch.onclick=e=>{if(e.target.classList.contains('del'))return;apply(savedList()[+ch.dataset.load].dados);autosave();window.scrollTo({top:0,behavior:'smooth'});});
+  document.querySelectorAll('#savedList [data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();const l=savedList();l.splice(+b.dataset.del,1);localStorage.setItem(SAVED_KEY,JSON.stringify(l));renderSaved();});
+}
+$('saveCanvas').onclick=()=>{
+  const d=collect();
+  const nome=(d.empresa||'').trim()||'Canvas sem empresa — '+new Date().toLocaleDateString('pt-BR');
+  const l=savedList();const idx=l.findIndex(p=>p.nome.toLowerCase()===nome.toLowerCase());
+  if(idx>=0)l[idx]={nome,dados:d};else l.push({nome,dados:d});
+  try{localStorage.setItem(SAVED_KEY,JSON.stringify(l));}catch(e){}
+  renderSaved();
+  $('autosaveMsg').textContent='Canvas de “'+nome+'” salvo neste aparelho.';
+};
+$('newCanvas').onclick=()=>{apply(null);try{localStorage.removeItem(DRAFT_KEY)}catch(e){}$('autosaveMsg').textContent='Canvas em branco. O anterior continua na lista de salvos, se você salvou.';window.scrollTo({top:0,behavior:'smooth'});};
+$('modeAula').onclick=()=>setMode('aula');
+$('modeTarefa').onclick=()=>setMode('tarefa');
+$('empresa').addEventListener('input',()=>refresh());
+$('data').addEventListener('input',()=>refresh());
+$('pdf').onclick=()=>{
+  const emp=$('empresa').value.trim();
+  const dataFmt=$('data').value?new Date($('data').value+'T12:00:00').toLocaleDateString('pt-BR'):new Date().toLocaleDateString('pt-BR');
+  const done=BLOCKS.filter(b=>filled(b.id).length).length;
+  $('printDoc').innerHTML=`
+  <div class="phead"><div class="pbrand">Mundo Empreendedor<small>Negócios conectados. Crescimento com direção.</small></div>
+  <div class="pmeta">Business Model Canvas<br>${esc(emp)}<br>${dataFmt} · ${done}/9 blocos</div></div>
+  <h1>${emp?esc(emp)+' — ':' '}o negócio em <em>uma página</em></h1>
+  <div class="pcanvas">
+    ${BLOCKS.map(b=>{const f=filled(b.id);return `<div class="pblock ${b.id==='prop'?'prop':''}" style="grid-area:${b.area}"><h3>${esc(b.nome)}</h3>
+      ${f.length?'<ul>'+f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="empty">Em branco</div>'}</div>`;}).join('')}
+  </div>
+  <div class="pfoot"><span>Mundo Empreendedor · @mundoempreendedor.hub</span><span>SERVIR · ENTREGAR · PERTENCER</span></div>
+  <div class="preading">
+    <div class="phead"><div class="pbrand">Mundo Empreendedor<small>Leitura do modelo, bloco a bloco</small></div>
+    <div class="pmeta">${esc(emp)}<br>${dataFmt}</div></div>
+    <h2>Leitura do modelo</h2>
+    ${READ_ORDER.map((id,i)=>{const b=BLOCKS.find(x=>x.id===id),f=filled(id);
+      return `<div class="pread"><h3>${String(i+1).padStart(2,'0')} · ${esc(b.nome)}</h3>
+      ${f.length?'<ul>'+f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>Em branco.</p>'}</div>`;}).join('')}
+    <div class="pfoot"><span>Mundo Empreendedor · @mundoempreendedor.hub</span><span>SERVIR · ENTREGAR · PERTENCER</span></div>
+  </div>`;
+  window.print();
+};
+(function init(){
+  let draft=null;
+  try{draft=JSON.parse(localStorage.getItem(DRAFT_KEY))}catch(e){}
+  apply(draft);
+  renderSaved();
+  if(draft)$('autosaveMsg').textContent='Rascunho anterior restaurado automaticamente neste aparelho.';
+})();
+</script>
+</body>
+</html>
